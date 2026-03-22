@@ -1,0 +1,57 @@
+{
+    // IntelliSense を使用して利用可能な属性を学べます。
+    // 既存の属性の説明をホバーして表示します。
+    // 詳細情報は次を確認してください: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "rdbg",
+            "name": "Rails サーバーをデバッグ (rdbg)",
+            "request": "launch",
+            "script": "${workspaceFolder}/bin/rails",
+            "args": ["server"],
+            "askParameters": false,
+            "env": {
+                "RAILS_ENV": "development"
+            }
+        },
+        {
+            "type": "rdbg",
+            "name": "rdbg プロセスにアタッチ",
+            "request": "attach"
+        },
+        {
+            "type": "rdbg",
+            "name": "現在の Ruby ファイルをデバッグ",
+            "request": "launch",
+            "script": "${file}",
+            "askParameters": false
+        },
+        {
+            "type": "rdbg",
+            "name": "Rake タスクをデバッグ",
+            "request": "launch",
+            "script": "${workspaceFolder}/bin/rake",
+            "args": ["${input:rakeTask}"],
+            "askParameters": false,
+            "env": {
+                "RAILS_ENV": "development"
+            }
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Chrome でフロントエンドをデバッグ (localhost:3000)",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "rakeTask",
+            "type": "promptString",
+            "description": "実行する Rake タスク名を入力してください",
+            "default": "db:migrate"
+        }
+    ]
+}

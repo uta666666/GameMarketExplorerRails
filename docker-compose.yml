@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+    volumes:
+      # SQLiteデータを永続化
+      - storage:/rails/storage
+      # アップロードしたPDFなどを永続化
+      - uploads:/rails/public/data
+    restart: unless-stopped
+
+volumes:
+  storage:
+  uploads:

@@ -1,0 +1,2 @@
+class BoothInfo < ApplicationRecord
+end
